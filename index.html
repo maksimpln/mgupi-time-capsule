@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Капсула времени МГУПИ — 90 лет истории</title>
+    <meta name="description" content="Оставьте послание будущим поколениям МГУПИ. Цифровая капсула времени к 90-летию университета.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+                        <circle cx="16" cy="16" r="8" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+                        <circle cx="16" cy="16" r="3" fill="currentColor" opacity="0.8"/>
+                    </svg>
+                </span>
+                <div class="logo-text">
+                    <span class="logo-title">МГУПИ</span>
+                    <span class="logo-subtitle">90 лет</span>
+                </div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" class="nav-link active">Главная</a></li>
+                <li><a href="#timeline" class="nav-link">История</a></li>
+                <li><a href="#messages" class="nav-link">Послания</a></li>
+                <li><a href="#about" class="nav-link">О проекте</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <canvas id="capsuleCanvas"></canvas>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="title-small">Капсула времени</span>
+                <span class="title-main">МГУПИ</span>
+            </h1>
+            <p class="hero-subtitle">90 лет истории. Оставь свой след в памяти университета.</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="msgCount">0</span>
+                    <span class="stat-label">посланий собрано</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" id="daysLeft">0</span>
+                    <span class="stat-label">дней до открытия</span>
+                </div>
+            </div>
+            <div class="hero-actions">
+                <button class="btn btn-primary" id="openFormBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    Оставить послание
+                </button>
+                <a href="#timeline" class="btn btn-secondary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    История вуза
+                </a>
+            </div>
+        </div>
+        <div class="scroll-hint">
+            <span>Листай вниз</span>
+            <div class="scroll-arrow">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M5 12l7 7 7-7"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section" id="timeline">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Временная шкала</span>
+                <h2 class="section-title">История МГУПИ</h2>
+                <p class="section-desc">Путешествие сквозь 90 лет — от основания до сегодня. Выбери эпоху и оставь послание.</p>
+            </div>
+            <div class="timeline-wrapper">
+                <div class="timeline-line">
+                    <div class="timeline-progress" id="timelineProgress"></div>
+                </div>
+                <div class="timeline-eras" id="timelineEras"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Messages Section -->
+    <section class="messages-section" id="messages">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Послания</span>
+                <h2 class="section-title">Голоса поколений</h2>
+                <p class="section-desc">Послания, оставленные студентами, выпускниками и преподавателями.</p>
+            </div>
+            <div class="messages-filter">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="memory">Воспоминания</button>
+                <button class="filter-btn" data-filter="wish">Пожелания</button>
+                <button class="filter-btn" data-filter="story">Истории</button>
+                <button class="filter-btn" data-filter="gratitude">Благодарности</button>
+            </div>
+            <div class="messages-grid" id="messagesGrid"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <span class="section-tag">О проекте</span>
+                    <h2 class="section-title">Сохраним память вместе</h2>
+                    <p>Капсула времени МГУПИ — это цифровая платформа, созданная к 90-летию Московского государственного университета приборостроения и информатики. Каждый может оставить послание будущим поколениям студентов.</p>
+                    <p>Выбери эпоху университета, напиши свои мысли, воспоминания или пожелания — и твое послание станет частью интерактивной 3D-капсулы, визуализированной в реальном времени.</p>
+                    <ul class="about-features">
+                        <li>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                            <span>3D-визуализация посланий в реальном времени</span>
+                        </li>
+                        <li>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                            <span>Привязка посланий к историческим эпохам</span>
+                        </li>
+                        <li>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+                            </svg>
+                            <span>Объединение студентов, выпускников и преподавателей</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="about-visual">
+                    <div class="about-card glass">
+                        <div class="about-card-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+                            </svg>
+                        </div>
+                        <h3>Как это работает?</h3>
+                        <ol class="about-steps">
+                            <li>Нажми «Оставить послание»</li>
+                            <li>Выбери эпоху на временной шкале</li>
+                            <li>Напиши текст и выбери категорию</li>
+                            <li>Твое послание станет частицей в 3D-капсуле!</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-logo">МГУПИ</span>
+                    <p>Московский государственный университет приборостроения и информатики</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#hero">Главная</a>
+                    <a href="#timeline">История</a>
+                    <a href="#messages">Послания</a>
+                    <a href="#about">О проекте</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p> 2026 Капсула времени МГУПИ. Проектно-технологическая практика.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Message Form Modal -->
+    <dialog class="modal" id="messageModal">
+        <div class="modal-content glass">
+            <button class="modal-close" id="closeModal" aria-label="Закрыть">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <div class="modal-header">
+                <h2 class="modal-title">Оставить послание</h2>
+                <p class="modal-subtitle">Твое послание станет частью цифровой капсулы МГУПИ</p>
+            </div>
+            <form class="message-form" id="messageForm" novalidate>
+                <div class="form-group">
+                    <label for="authorName" class="form-label">Твое имя *</label>
+                    <input type="text" id="authorName" name="authorName" class="form-input" placeholder="Иван Иванов" required minlength="2" pattern="[\\s\\S]*">
+                    <span class="form-error" id="nameError"></span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="category" class="form-label">Категория *</label>
+                        <select id="category" name="category" class="form-select" required>
+                            <option value="" disabled selected>Выбери категорию</option>
+                            <option value="memory">Воспоминание</option>
+                            <option value="wish">Пожелание</option>
+                            <option value="story">История</option>
+                            <option value="gratitude">Благодарность</option>
+                        </select>
+                        <span class="form-error" id="categoryError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="era" class="form-label">Эпоха *</label>
+                        <select id="era" name="era" class="form-select" required>
+                            <option value="" disabled selected>Выбери эпоху</option>
+                            <option value="1936-1945">1936–1945: Основание</option>
+                            <option value="1946-1960">1946–1960: Послевоенные годы</option>
+                            <option value="1961-1980">1961–1980: Расцвет</option>
+                            <option value="1981-2000">1981–2000: Технологии</option>
+                            <option value="2001-2010">2001–2010: Новый век</option>
+                            <option value="2011-2026">2011–2026: Цифровая эра</option>
+                        </select>
+                        <span class="form-error" id="eraError"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="message" class="form-label">Твое послание *</label>
+                    <textarea id="message" name="message" class="form-textarea" placeholder="Напиши свои мысли, воспоминания или пожелания..." required minlength="10" maxlength="500" rows="5"></textarea>
+                    <div class="form-hint">
+                        <span class="form-error" id="messageError"></span>
+                        <span class="char-count" id="charCount">0 / 500</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Фото (необязательно)</label>
+                    <div class="file-upload" id="fileUpload">
+                        <input type="file" id="photo" name="photo" accept="image/jpeg,image/png" hidden>
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <path d="M21 15l-5-5L5 21"/>
+                        </svg>
+                        <span>Перетащи фото или нажми для загрузки</span>
+                        <small>JPEG, PNG до 2 МБ</small>
+                    </div>
+                    <span class="form-error" id="photoError"></span>
+                    <div class="file-preview" id="filePreview"></div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                    </svg>
+                    Отправить в капсулу
+                </button>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- Message Detail Modal -->
+    <dialog class="modal modal-small" id="detailModal">
+        <div class="modal-content glass">
+            <button class="modal-close" id="closeDetailModal" aria-label="Закрыть">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <div class="detail-content" id="detailContent"></div>
+        </div>
+    </dialog>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <span id="toastMessage">Послание добавлено в капсулу!</span>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading" id="loading">
+        <div class="loading-spinner"></div>
+        <span>Загрузка 3D-капсулы...</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
